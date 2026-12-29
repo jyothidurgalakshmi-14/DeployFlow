@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+.venv
+venv
+data
+sample_app/data
+**/__pycache__
+**/*.pyc
+.pytest_cache
+reports
+docs
+jenkins
+*.zip

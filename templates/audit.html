@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon with context %}
+{% block title %}Activity logs{% endblock %}{% block page_title %}Activity logs{% endblock %}
+{% block content %}<div class="page-heading"><div><h1>Activity logs</h1><p>Account sessions, pipeline requests and administrative connection checks.</p></div></div><section class="card">
+{% if events %}<div class="table-wrap"><table><thead><tr><th>Event</th><th>Actor</th><th>Details</th><th>Time</th></tr></thead><tbody>{% for e in events %}<tr><td><span class="mode-label">{{e.event|replace('_',' ')|title}}</span></td><td>{{e.username or 'Unknown'}}</td><td>{{e.detail}}</td><td>{{e.created_at|date}}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty">{{icon('history',36)}} <strong>No recorded activity yet.</strong></div>{% endif %}</section>{% endblock %}

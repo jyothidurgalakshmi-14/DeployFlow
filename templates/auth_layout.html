@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon,brand with context %}
+{% block public %}
+<div class="auth-shell"><aside class="auth-visual"><a class="brand-link" href="{{url_for('home')}}">{{brand()}}</a><div class="auth-copy"><span class="eyebrow"><span class="signal"></span> CONTINUOUS DELIVERY</span><h1>From commit<br>to container.</h1><p>Build applications, validate every release, and monitor your deployment pipeline.</p><div class="auth-features"><span>{{icon('branch')}} GitHub source control</span><span>{{icon('check')}} Automated pytest gate</span><span>{{icon('box')}} Docker delivery</span></div></div><small>Batch A3 · DevOps and Automation</small></aside><main class="auth-main"><div class="auth-nav"><a href="{{url_for('home')}}" class="text-link">← Home</a>{% block auth_nav %}{% endblock %}</div><div class="auth-form {% block auth_width %}{% endblock %}">
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="notice notice-{{category}}" role="status">{{icon('check' if category=='success' else 'info')}}<span>{{message}}</span></div>{% endfor %}{% endwith %}
+{% block auth_content %}{% endblock %}</div><footer>DeployFlow · Automated deployment workspace</footer></main></div>
+{% endblock %}

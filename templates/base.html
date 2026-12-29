@@ -1,0 +1,21 @@
+{% from 'macros.html' import icon,brand,csrf_field with context %}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1d36"><title>{% block title %}DeployFlow{% endblock %} · DeployFlow</title><link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}"></head>
+<body>
+{% if viewer %}
+<div class="app-shell">
+<aside class="sidebar" id="sidebar"><a href="{{url_for('dashboard')}}" class="brand-link">{{brand()}}</a>
+<div class="nav-title">WORKSPACE</div>
+<nav>
+{% set nav=[('dashboard','Overview','dashboard'),('new_run','Start pipeline','run'),('runs','Pipeline history','history'),('audit_page','Activity logs','terminal'),('profile','My profile','user')] %}
+{% for endpoint,label,ic in nav %}<a class="nav-link {% if request.endpoint==endpoint or (endpoint=='runs' and request.endpoint=='run_detail') %}current{% endif %}" href="{{url_for(endpoint)}}">{{icon(ic)}}<span>{{label}}</span></a>{% endfor %}
+{% if admin %}<div class="nav-title admin-title">ADMINISTRATION</div><a class="nav-link {{'current' if request.endpoint=='users'}}" href="{{url_for('users')}}">{{icon('users')}}<span>Registered users</span></a><a class="nav-link {{'current' if request.endpoint=='settings_page'}}" href="{{url_for('settings_page')}}">{{icon('settings')}}<span>Jenkins connection</span></a><a class="nav-link {{'current' if request.endpoint=='jenkins_builds'}}" href="{{url_for('jenkins_builds')}}">{{icon('branch')}}<span>Jenkins builds</span></a>{% endif %}
+</nav>
+<div class="sidebar-bottom"><div class="connection-card"><span class="connection-dot {{'online' if jenkins_configured}}"></span><div><strong>{{'Jenkins configured' if jenkins_configured else 'Local verification'}}</strong><small>{{'Remote pipeline available' if jenkins_configured else 'No Jenkins credentials set'}}</small></div></div><form action="{{url_for('logout')}}" method="post">{{csrf_field()}}<button class="nav-link logout" type="submit">{{icon('logout')}} Sign out</button></form></div></aside>
+<div class="workspace"><header class="topbar"><div class="topbar-left"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Toggle navigation">{{icon('menu')}}</button><div><small>Workspace / {{'Administrator' if admin else 'Developer'}}</small><strong>{% block page_title %}Overview{% endblock %}</strong></div></div><div class="topbar-right"><div class="environment"><span class="status-dot"></span>Academic workspace</div><span class="avatar">{{viewer.full_name[:2]|upper}}</span><div class="identity"><strong>{{viewer.full_name}}</strong><small>{{'Administrator' if admin else 'Developer'}}</small></div></div></header>
+<main class="content">
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="notice notice-{{category}}" role="status">{{icon('check' if category=='success' else 'info')}}<span>{{message}}</span></div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main><footer class="workspace-footer">DeployFlow · Automated Application Deployment Using Jenkins and Docker<span>Batch A3 · DevOps and Automation</span></footer></div></div>
+{% else %}{% block public %}{% endblock %}{% endif %}
+<script src="{{url_for('static',filename='js/app.js')}}" defer></script>
+{% block scripts %}{% endblock %}</body></html>

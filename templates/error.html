@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block title %}{{code}}{% endblock %}{% block page_title %}Request unavailable{% endblock %}
+{% block content %}<div class="card error-page"><h1>{{code}}</h1><p>{{message}}</p><a class="button button-primary" href="{{url_for('dashboard')}}">Return to dashboard</a></div>{% endblock %}
+{% block public %}<main class="screen-center"><div class="card error-page"><h1>{{code}}</h1><p>{{message}}</p><a class="button button-primary" href="{{url_for('home')}}">Return home</a></div></main>{% endblock %}

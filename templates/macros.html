@@ -1,0 +1,35 @@
+{% macro icon(name, size=20) %}
+<svg width="{{size}}" height="{{size}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if name=='brand' %}<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+{% elif name=='dashboard' %}<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>
+{% elif name=='run' %}<path d="M6 3v18l15-9L6 3Z"/>
+{% elif name=='history' %}<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/><path d="M12 7v5l3 2"/>
+{% elif name=='terminal' %}<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 8 4 4-4 4m6 0h4"/>
+{% elif name=='users' %}<path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m16-6a4 4 0 0 1 2 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M17 3a4 4 0 0 1 0 8"/>
+{% elif name=='settings' %}<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/><circle cx="12" cy="12" r="8"/>
+{% elif name=='user' %}<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+{% elif name=='logout' %}<path d="M9 21H4V3h5m6 5 4 4-4 4m-6-4h10"/>
+{% elif name=='arrow' %}<path d="M5 12h14m-6-6 6 6-6 6"/>
+{% elif name=='check' %}<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>
+{% elif name=='fail' %}<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>
+{% elif name=='box' %}<path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm0 9 9-4m-9 4L3 8m9 4v9"/>
+{% elif name=='branch' %}<circle cx="6" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="6" cy="20" r="2"/><path d="M6 6v12m12-8c0 5-5 6-12 6"/>
+{% elif name=='activity' %}<path d="M2 12h5l3-8 4 16 3-8h5"/>
+{% elif name=='download' %}<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
+{% elif name=='shield' %}<path d="M12 3 3 7v5c0 5 3.5 8 9 10 5.5-2 9-5 9-10V7l-9-4Z"/><path d="m8 12 3 3 5-6"/>
+{% elif name=='menu' %}<path d="M4 6h16M4 12h16M4 18h16"/>
+{% elif name=='external' %}<path d="M14 3h7v7m0-7L10 14M10 3H3v18h18v-7"/>
+{% elif name=='refresh' %}<path d="M20 7v5h-5M4 17v-5h5m11 0a8 8 0 0 0-14-6M4 12a8 8 0 0 0 14 6"/>
+{% else %}<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/>
+{% endif %}
+</svg>
+{% endmacro %}
+{% macro brand() %}<div class="brand"><div class="brand-mark">{{icon('brand',25)}}</div><div><strong>DeployFlow</strong><small>CI/CD WORKSPACE</small></div></div>{% endmacro %}
+{% macro csrf_field() %}<input type="hidden" name="csrf_token" value="{{csrf_token()}}">{% endmacro %}
+{% macro status_badge(status) %}<span class="status status-{{status|lower}}"><span class="status-dot"></span>{{status|replace('_',' ')|title}}</span>{% endmacro %}
+{% macro run_table(runs, empty="No pipeline runs yet.") %}
+{% if runs %}
+<div class="table-wrap"><table><thead><tr><th>Pipeline</th><th>Mode</th><th>Status</th><th>Tests</th><th>Duration</th><th>Created</th><th></th></tr></thead><tbody>
+{% for r in runs %}<tr><td><div class="run-name"><span class="table-icon">{{icon('terminal',17)}}</span><div><a class="row-link" href="{{url_for('run_detail',run_id=r.id)}}">{{r.title}}</a><small>{{r.owner_name}} · {{r.id[:8]}}{% if r.build_number is not none %} · Build #{{r.build_number}}{% endif %}</small></div></div></td><td><span class="mode-label">{{"Jenkins" if r.mode=="JENKINS" else "Local check"}}</span></td><td>{{status_badge(r.status)}}</td><td>{{r.total_tests if r.total_tests is not none else "—"}}{% if r.failed_tests %}<small class="danger-text">{{r.failed_tests}} failed</small>{% endif %}</td><td>{{r|duration}}</td><td>{{r.created_at|date}}</td><td><a class="icon-button" href="{{url_for('run_detail',run_id=r.id)}}" aria-label="View {{r.title}}">{{icon('arrow',16)}}</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty">{{icon('terminal',40)}}<strong>{{empty}}</strong><p>Start a local verification or configured Jenkins build.</p><a class="button button-primary" href="{{url_for('new_run')}}">Start pipeline {{icon('arrow',16)}}</a></div>{% endif %}
+{% endmacro %}

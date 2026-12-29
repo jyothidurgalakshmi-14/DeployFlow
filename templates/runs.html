@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon,run_table with context %}
+{% block title %}Pipeline history{% endblock %}{% block page_title %}Pipeline history{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Pipeline history</h1><p>Review recorded runs and their test and deployment outcomes.</p></div><div class="button-row"><a class="button button-secondary" href="{{url_for('export_runs')}}">{{icon('download',17)}} Export CSV</a><a class="button button-primary" href="{{url_for('new_run')}}">{{icon('run',17)}} Start pipeline</a></div></div>
+<section class="card"><form class="filter-bar" method="get"><label>Mode<select name="mode"><option value="">All modes</option><option value="LOCAL" {{'selected' if mode=='LOCAL'}}>Local verification</option><option value="JENKINS" {{'selected' if mode=='JENKINS'}}>Jenkins CI/CD</option></select></label><label>Status<select name="status"><option value="">All statuses</option>{% for s in ['QUEUED','RUNNING','PASSED','FAILED','ABORTED','ERROR','INTERRUPTED','UNSTABLE'] %}<option value="{{s}}" {{'selected' if status==s}}>{{s|title}}</option>{% endfor %}</select></label><button class="button button-secondary" type="submit">Filter</button><a class="text-link" href="{{url_for('runs')}}">Reset</a></form>{{run_table(runs)}}</section>
+{% endblock %}
